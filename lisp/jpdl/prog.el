@@ -95,12 +95,18 @@
 ;; Nix
 (use-package nix-mode
   :straight t
-  :hook (nix-mode . eglot-ensure)
+  :hook
+  (nix-mode . eglot-ensure)
+  (nix-ts-mode . jpdl/nix-electric-pair-setup)
   :mode "\\.nix\\'"
   :config
   (add-to-list 'eglot-server-programs
                '((nix-mode nix-ts-mode) . ("nil" :initializationOptions
-                                           (:formatting (:command ["alejandra"]))))))
+                                           (:formatting (:command ["alejandra"])))))
+  (defun jpdl/nix-electric-pair-setup ()
+    (electric-pair-local-mode 1)
+    (setq-local electric-pair-pairs
+                (append electric-pair-pairs '((?= . ?\;))))))
 
 (use-package nix-ts-mode
   :straight t
